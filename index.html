@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Letty - B Freedom Wall</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet" />
+
+<!-- FIXED SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<header>
+  <h1>Letty - B Freedom Wall</h1>
+
+  <section id="ownerLoginSection">
+    <label for="ownerPasswordInput" class="owner-label">Enter Owner Password (leave blank if visitor):</label>
+    <input type="password" id="ownerPasswordInput" autocomplete="off" />
+    <button id="ownerLoginBtn" type="button">Submit</button>
+    <p id="ownerLoginMessage" class="owner-message"></p>
+  </section>
+
+  <p id="introduction" class="box">
+    Welcome to the Letty - B anonymous Freedom Wall! Send your heartfelt messages freely and anonymously.
+  </p>
+
+  <section id="rules" class="box">
+    <h2>Rules</h2>
+    <ol>
+      <li><strong>Freedom with Responsibility</strong><br/>You are free to express your thoughts, feelings, opinions, and stories—but do so responsibly.</li>
+      <li><strong>No Bullying or Harassment</strong><br/>Any form of bullying, personal attacks, or degrading messages will not be posted.</li>
+      <li><strong>No Full Names Allowed</strong><br/>For privacy, do not include full names. Initials, nicknames, or code names only.</li>
+      <li><strong>Keep It Respectful (Even in Chismis)</strong><br/>Sharing stories is allowed, but do not humiliate, expose, or intentionally hurt others.</li>
+      <li><strong>Avoid Offensive Language</strong><br/>Minimize vulgar or offensive words. Excessive use = not approved.</li>
+      <li><strong>No Sensitive or Harmful Content</strong><br/>Posts involving violence, threats, or anything harmful will be rejected.</li>
+      <li><strong>No Explicit or Inappropriate Content</strong><br/>No NSFW, sexual, or overly graphic content.</li>
+      <li><strong>No Fake Accusations or Serious Allegations</strong><br/>Do not accuse someone of serious issues without proof.</li>
+      <li><strong>Stay School-Appropriate</strong><br/>Keep your posts suitable for a school environment.</li>
+      <li><strong>No Spamming or Flooding</strong><br/>Do not send repeated or multiple similar entries.</li>
+      <li><strong>Respect Privacy</strong><br/>No sharing of private conversations, screenshots, or personal info.</li>
+      <li><strong>No Clout-Chasing at Someone’s Expense</strong><br/>Don’t post just to embarrass or make fun of someone for attention.</li>
+      <li><strong>Keep It Clear and Understandable</strong><br/>Make sure your message is readable and makes sense.</li>
+      <li><strong>Think Before You Submit</strong><br/>If your post can seriously hurt someone, it won’t be approved.</li>
+      <li><strong>Admin Has the Final Say</strong><br/>All submissions are reviewed.</li>
+    </ol>
+  </section>
+</header>
+
+<main>
+
+<section id="sendMessageSection" class="box">
+  <h2>Send an Anonymous Message</h2>
+
+  <textarea id="message" rows="6"></textarea>
+  <input type="file" id="imageInput" />
+  <button onclick="sendLetter()">Send</button>
+
+  <p id="output"></p>
+</section>
+
+<section id="pendingSection" class="ownerOnly box" style="display:none">
+  <h2>Pending Messages</h2>
+  <div id="pendingList"></div>
+</section>
+
+<section id="pendingRepliesSection" class="ownerOnly box" style="display:none">
+  <h2>Pending Replies</h2>
+  <div id="pendingRepliesList"></div>
+</section>
+
+<section id="messageBoard" class="box">
+  <h2>Published Messages</h2>
+  <div id="messageList"></div>
+</section>
+
+</main>
+
+<!-- MODAL -->
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <textarea id="editTextarea"></textarea>
+    <button onclick="publishEdit()">Publish</button>
+    <button onclick="closeEditModal()">Cancel</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
